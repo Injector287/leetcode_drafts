@@ -1,0 +1,22 @@
+import math as m
+
+class Solution:
+    def snakesAndLadders(self, board: list[list[int]]) -> int:
+
+        curr = 1
+        n = len(board)
+
+        def index(x, n = n, b = board):
+            row = n - m.ceil(x/n)
+
+            if (n-row-1)%2 == 0:
+                column =  x%n - 1
+            else:
+                column = n - x%n
+
+            return b[row][column]
+
+        for i in range(curr+1,min(curr+6,n*n)):
+            if index(i) != -1:
+                
+
